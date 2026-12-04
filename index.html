@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas | Guia de turismo interativo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div id="map" class="world-map" aria-label="Mapa-múndi interativo"></div>
+
+    <!-- Busca -->
+    <div class="hud-left">
+      <div class="search" id="search">
+        <div class="search__box">
+          <span id="searchIcon"></span>
+          <input id="q" class="search__input" type="search" autocomplete="off"
+                 placeholder="Buscar cidade, país ou atração" aria-label="Buscar lugar no mundo"
+                 role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list">
+          <button id="qclear" class="search__clear" aria-label="Limpar busca" hidden></button>
+        </div>
+        <ul id="qlist" class="search__list" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="chips" id="chips" role="group" aria-label="Filtrar destinos"></div>
+    <p class="empty-hint" id="emptyHint" role="status" hidden>
+      Nenhum destino combina com esses filtros. <button id="emptyClear">Limpar filtros</button>
+    </p>
+
+    <!-- Ações rápidas -->
+    <div class="hud-actions">
+      <button class="hud-btn" id="btnSurprise" aria-label="Destino surpresa" title="Destino surpresa">
+        <span data-icon="shuffle"></span><span class="label">Destino surpresa</span>
+      </button>
+      <button class="hud-btn" id="btnSaved" title="Meus salvos">
+        <span data-icon="heart"></span><span class="label">Meus salvos</span><span class="count" id="savedCount" aria-hidden="true" hidden></span>
+      </button>
+      <button class="hud-btn" id="btnReset" aria-label="Resetar visão global" title="Resetar visão global">
+        <span data-icon="globe"></span><span class="label">Visão global</span>
+      </button>
+    </div>
+
+    <!-- Legenda dos pins -->
+    <div class="legend" aria-label="Legenda dos pins">
+      <span><i class="dot dot--cidade"></i>Cidade</span>
+      <span><i class="dot dot--patrimonio"></i>Patrimônio</span>
+      <span><i class="dot dot--natureza"></i>Natureza</span>
+      <span><i class="dot dot--praia"></i>Praia</span>
+    </div>
+
+    <!-- Painel de detalhes -->
+    <aside class="panel" id="panel" aria-hidden="true" aria-label="Detalhes do local"></aside>
+
+    <!-- Gaveta de favoritos -->
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Meus salvos">
+      <header class="drawer__head">
+        <h2>Meus salvos</h2>
+        <button id="drawerClose" class="round-btn round-btn--plain round-btn--static" aria-label="Fechar lista de salvos"></button>
+      </header>
+      <div id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
