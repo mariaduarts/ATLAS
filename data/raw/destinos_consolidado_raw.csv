@@ -1,0 +1,17 @@
+﻿id_destino,destino,pais,continente,regiao,categoria,avaliacao,melhor_epoca,mochilao_usd,conforto_usd,luxo_usd,conforto_brl,total_atracoes,total_pratos_tipicos
+bangkok,Bangkok,Tailândia,Ásia,Ásia,Cidade,4.6,Novembro a fevereiro (mais seco e ameno),30.0,90.0,300.0,495.0,4,3
+cairo,Cairo,Egito,África,África,Patrimônio histórico,4.5,Outubro a abril,30.0,80.0,250.0,440.0,4,3
+cidade-do-cabo,Cidade do Cabo,África do Sul,África,África,Natureza,4.8,Novembro a março (verão),40.0,110.0,320.0,605.0,4,3
+cidade-do-mexico,Cidade do México,México,América do Norte,Américas,Cidade,4.7,Março a maio e outubro a novembro,40.0,110.0,300.0,605.0,4,3
+kyoto,Kyoto,Japão,Ásia,Ásia,Patrimônio histórico,4.9,Fim de março a abril e novembro (folhagem vermelha),65.0,160.0,420.0,880.0,4,3
+lisboa,Lisboa,Portugal,Europa,Europa,Cidade,4.8,Março a maio e setembro a outubro,65.0,160.0,420.0,880.0,4,3
+machu-picchu,Machu Picchu,Peru,América do Sul,Américas,Patrimônio histórico,4.9,Maio a setembro (estação seca),40.0,110.0,300.0,605.0,4,3
+marrakech,Marrakech,Marrocos,África,África,Patrimônio histórico,4.6,Março a maio e setembro a novembro,35.0,100.0,300.0,550.0,4,3
+nova-york,Nova York,Estados Unidos,América do Norte,Américas,Cidade,4.7,Abril a junho e setembro a novembro,120.0,280.0,650.0,1540.0,4,3
+paris,Paris,França,Europa,Europa,Cidade,4.8,Abril a junho e setembro a outubro,90.0,230.0,600.0,1265.0,4,3
+queenstown,Queenstown,Nova Zelândia,Oceania,Oceania,Natureza,4.8,Dezembro a fevereiro (trilhas); junho a agosto (esqui),80.0,200.0,500.0,1100.0,4,3
+reykjavik,Reykjavik,Islândia,Europa,Europa,Natureza,4.7,Junho a agosto (sol da meia-noite); setembro a março (aurora),120.0,270.0,600.0,1485.0,4,3
+rio,Rio de Janeiro,Brasil,América do Sul,Américas,Praia e litoral,4.8,Abril a junho e setembro a outubro,45.0,120.0,350.0,660.0,4,3
+roma,Roma,Itália,Europa,Europa,Patrimônio histórico,4.8,Abril a junho e setembro a outubro,80.0,200.0,500.0,1100.0,4,3
+sydney,Sydney,Austrália,Oceania,Oceania,Praia e litoral,4.8,Setembro a novembro e março a maio,80.0,200.0,500.0,1100.0,4,3
+toquio,Tóquio,Japão,Ásia,Ásia,Cidade,4.9,Março a maio (cerejeiras) e outubro a novembro,70.0,170.0,450.0,935.0,4,3

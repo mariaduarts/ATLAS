@@ -1,13 +1,40 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-atlas="9">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#FFF7FA">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas | Guia de turismo interativo</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script>
+    // Aviso visível quando algo impede o app de iniciar (arquivos de versões diferentes, sem internet…)
+    window.atlasAviso = function (msg) {
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;max-width:min(560px,calc(100vw - 32px));padding:14px 18px;border-radius:14px;background:#4A1530;color:#fff;font:500 15px/1.5 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)';
+      d.textContent = msg;
+      document.body.appendChild(d);
+    };
+    window.addEventListener('load', function () {
+      if (window.ATLAS_APP_VERSION !== 9) {
+        window.atlasAviso('O app.js carregado é de uma versão antiga ou não carregou. Substitua index.html, app.js, data.js e styles.css juntos (de preferência pelo .zip) e recarregue com Ctrl+F5.');
+      }
+    });
+  </script>
 </head>
 <body>
+  <!-- Filtro SVG: converte os tiles do OpenStreetMap em um mapa de duas cores (oceano rosa-bebê, terra branco-rosado, texto ameixa) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="atlas-duotone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1.799 0.587 -1.386 0 0  1.799 0.587 -1.386 0 0  1.799 0.587 -1.386 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.290 0.297 0.303 0.310 0.316 0.323 0.329 0.335 0.342 0.348 0.355 0.361 0.368 0.374 0.381 0.387 0.394 0.400 0.407 0.413 0.420 0.438 0.456 0.474 0.492 0.510 0.528 0.546 0.564 0.583 0.601 0.619 0.637 0.655 0.673 0.691 0.709 0.727 0.745 0.763 0.782 0.800 0.818 0.836 0.854 0.872 0.890 0.976 0.977 0.977 0.977 0.978 0.978 0.978 0.978 0.979 0.979 0.979 0.979 0.980 0.980 0.980 0.980 0.981 0.982 0.983 0.984 0.984 0.985 0.986 0.987 0.987 0.988 0.989 0.990 0.990 0.991 0.992 0.992 0.993 0.993 0.994 0.995 0.995 0.996 0.996 0.997 0.997 0.998 0.998 0.998 0.999 0.999 0.999 1.000 1.000 1.000 1.000 1.000 1.000 1.000"/>
+        <feFuncG type="table" tableValues="0.082 0.085 0.087 0.089 0.092 0.094 0.096 0.099 0.101 0.104 0.106 0.108 0.111 0.113 0.115 0.118 0.120 0.122 0.125 0.127 0.129 0.148 0.166 0.185 0.203 0.221 0.240 0.258 0.277 0.295 0.313 0.332 0.350 0.369 0.387 0.405 0.424 0.442 0.461 0.479 0.497 0.516 0.534 0.553 0.571 0.589 0.608 0.835 0.837 0.838 0.839 0.841 0.842 0.843 0.844 0.846 0.847 0.848 0.850 0.851 0.852 0.854 0.855 0.860 0.866 0.871 0.877 0.882 0.888 0.893 0.899 0.904 0.910 0.913 0.916 0.919 0.922 0.925 0.927 0.930 0.933 0.936 0.939 0.942 0.945 0.948 0.950 0.953 0.955 0.958 0.960 0.963 0.965 0.968 0.970 0.973 0.974 0.976 0.977 0.979 0.980"/>
+        <feFuncB type="table" tableValues="0.188 0.193 0.198 0.202 0.207 0.212 0.216 0.221 0.226 0.231 0.235 0.240 0.245 0.249 0.254 0.259 0.264 0.268 0.273 0.278 0.282 0.300 0.318 0.336 0.354 0.371 0.389 0.407 0.425 0.443 0.460 0.478 0.496 0.514 0.532 0.549 0.567 0.585 0.603 0.621 0.638 0.656 0.674 0.692 0.710 0.727 0.745 0.898 0.899 0.900 0.901 0.902 0.903 0.904 0.905 0.906 0.907 0.908 0.910 0.911 0.912 0.913 0.914 0.917 0.920 0.923 0.926 0.929 0.933 0.936 0.939 0.942 0.945 0.947 0.949 0.951 0.953 0.955 0.957 0.959 0.961 0.963 0.965 0.967 0.969 0.970 0.971 0.973 0.974 0.976 0.977 0.979 0.980 0.981 0.983 0.984 0.985 0.986 0.987 0.987 0.988"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
   <div class="app" id="app">
     <div id="map" class="world-map" aria-label="Mapa-múndi interativo"></div>
 
@@ -33,11 +60,17 @@
 
     <!-- Ações rápidas -->
     <div class="hud-actions">
+      <button class="hud-btn" id="btnQuiz" aria-label="Quiz de viagem" title="Quiz de viagem">
+        <span data-icon="sparkles"></span><span class="label">Quiz de viagem</span>
+      </button>
       <button class="hud-btn" id="btnSurprise" aria-label="Destino surpresa" title="Destino surpresa">
         <span data-icon="shuffle"></span><span class="label">Destino surpresa</span>
       </button>
       <button class="hud-btn" id="btnSaved" title="Meus salvos">
         <span data-icon="heart"></span><span class="label">Meus salvos</span><span class="count" id="savedCount" aria-hidden="true" hidden></span>
+      </button>
+      <button class="hud-btn" id="btnDiary" title="Diário de viagem">
+        <span data-icon="book"></span><span class="label">Diário</span><span class="count count--green" id="diaryCount" aria-hidden="true" hidden></span>
       </button>
       <button class="hud-btn" id="btnReset" aria-label="Resetar visão global" title="Resetar visão global">
         <span data-icon="globe"></span><span class="label">Visão global</span>
@@ -50,6 +83,8 @@
       <span><i class="dot dot--patrimonio"></i>Patrimônio</span>
       <span><i class="dot dot--natureza"></i>Natureza</span>
       <span><i class="dot dot--praia"></i>Praia</span>
+      <span><i class="dot dot--diario"></i>Diário</span>
+      <span id="legendPick" hidden><i class="dot dot--pick"></i>Combina com você</span>
     </div>
 
     <!-- Painel de detalhes -->
@@ -63,10 +98,39 @@
       </header>
       <div id="drawerBody"></div>
     </aside>
+
+    <!-- Diário de viagem -->
+    <aside class="drawer" id="diary" aria-hidden="true" aria-label="Diário de viagem">
+      <header class="drawer__head">
+        <div class="drawer__title">
+          <button id="diaryBack" class="round-btn round-btn--plain round-btn--static" aria-label="Voltar à lista" hidden></button>
+          <h2 id="diaryTitle">Meu diário</h2>
+        </div>
+        <button id="diaryClose" class="round-btn round-btn--plain round-btn--static" aria-label="Fechar diário"></button>
+      </header>
+      <div id="diaryBody"></div>
+    </aside>
+
+    <!-- Quiz de viagem -->
+    <aside class="drawer" id="quiz" aria-hidden="true" aria-label="Quiz de viagem">
+      <header class="drawer__head">
+        <div class="drawer__title">
+          <button id="quizBack" class="round-btn round-btn--plain round-btn--static" aria-label="Pergunta anterior" hidden></button>
+          <h2 id="quizTitle">Quiz de viagem</h2>
+        </div>
+        <button id="quizClose" class="round-btn round-btn--plain round-btn--static" aria-label="Fechar quiz"></button>
+      </header>
+      <div id="quizBody"></div>
+    </aside>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada" hidden>
+      <img alt="Foto do diário ampliada">
+      <button id="lightboxClose" aria-label="Fechar foto"></button>
+    </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
